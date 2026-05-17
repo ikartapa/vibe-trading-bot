@@ -1,0 +1,29 @@
+# Fly.io config for the vibe trading bot.
+#
+# Before first deploy:
+#   1. Replace REPLACE_WITH_YOUR_APP_NAME below with a unique app name.
+#   2. fly launch --no-deploy --copy-config   # creates the app
+#   3. fly secrets set BINANCE_API_KEY=... BINANCE_API_SECRET=... MODE=paper
+#   4. fly volumes create trade_data --region fra --size 1
+#   5. fly deploy
+#
+# The bot is a long-running worker, not a web service — no [http_service] block
+# and only one machine. Auto-stop/scale are off; we want it running 24/7.
+
+app = "REPLACE_WITH_YOUR_APP_NAME"
+primary_region = "fra"
+
+[build]
+
+[env]
+  MODE = "paper"
+  DB_PATH = "/data/trades.db"
+
+[[mounts]]
+  source = "trade_data"
+  destination = "/data"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 256
